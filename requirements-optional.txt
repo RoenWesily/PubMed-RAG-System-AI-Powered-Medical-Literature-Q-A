@@ -1,0 +1,2 @@
+# Optional acceleration. Installation is best-effort because RAG has a NumPy fallback.
+faiss-cpu>=1.9,<2

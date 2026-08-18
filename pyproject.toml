@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "environment-health-ai-platform"
+version = "9.1.0"
+description = "Full-text environmental-health literature, NER, knowledge graph, AQI, risk and LLM agents"
+requires-python = ">=3.10,<3.13"
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+include = ["ehai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,26 @@
+# Environment Health AI Platform V9.1
+# Supported and tested target: Python 3.10-3.12.
+# The installer uses binary wheels only to avoid legacy setup.py builds.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+pydantic>=2.10,<3
+pydantic-settings>=2.7,<3
+python-multipart>=0.0.20,<1
+requests>=2.32,<3
+lxml>=5.3,<7
+pypdf>=5,<7
+pandas>=2.2,<4
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+joblib>=1.4,<2
+neo4j>=5.26,<7
+openai>=1.60,<3
+transformers>=4.48,<6
+datasets>=3.2,<5
+sentence-transformers>=3.3,<6
+torch>=2.2
+accelerate>=1.2,<3
+kagglehub>=0.3,<1
+pyarrow>=18,<25
+openpyxl>=3.1,<4
+packaging>=24,<27

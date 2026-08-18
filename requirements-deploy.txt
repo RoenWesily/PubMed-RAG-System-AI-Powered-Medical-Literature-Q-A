@@ -1,0 +1,19 @@
+# Runtime/deployment dependencies. FAISS is optional because NumPy fallback is built in.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+pydantic>=2.10,<3
+pydantic-settings>=2.7,<3
+python-multipart>=0.0.20,<1
+requests>=2.32,<3
+lxml>=5.3,<7
+pypdf>=5,<7
+pandas>=2.2,<4
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+joblib>=1.4,<2
+neo4j>=5.26,<7
+openai>=1.60,<3
+transformers>=4.48,<6
+sentence-transformers>=3.3,<6
+torch>=2.2
+packaging>=24,<27

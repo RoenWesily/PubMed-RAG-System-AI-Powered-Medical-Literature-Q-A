@@ -1,0 +1,47 @@
+services:
+  neo4j:
+    image: neo4j:2026.07.1-community
+    restart: unless-stopped
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-change_me_please}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-change_me_please}
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_PASSWORD}\" 'RETURN 1;' || exit 1"]
+      interval: 10s
+      timeout: 8s
+      retries: 20
+      start_period: 30s
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      NCBI_EMAIL: ${NCBI_EMAIL:-your_email@example.com}
+      NCBI_API_KEY: ${NCBI_API_KEY:-}
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-change_me_please}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_MODE: ${LLM_API_MODE:-chat_completions}
+      RAG_AUTO_BUILD: ${RAG_AUTO_BUILD:-true}
+    volumes:
+      - ./models:/app/models
+      - ./uploads:/app/uploads
+      - ./artifacts:/app/artifacts
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
